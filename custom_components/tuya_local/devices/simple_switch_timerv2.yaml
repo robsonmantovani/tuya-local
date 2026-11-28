@@ -80,3 +80,39 @@ entities:
         name: value
         type: string
         optional: true
+  - entity: text
+    name: Random schedule
+    category: config
+    icon: "mdi:calendar-clock"
+    hidden: unavailable
+    dps:
+      - id: 42
+        name: value
+        type: string
+        optional: true
+      - id: 42
+        name: available
+        type: string
+        optional: true
+        mapping:
+          - dps_val: null
+            value: false
+          - value: true
+  - entity: text
+    translation_key: schedule
+    category: config
+    icon: "mdi:calendar-clock"
+    hidden: unavailable
+    dps:
+      - id: 43
+        name: value
+        type: string
+        optional: true
+      - id: 43
+        name: available
+        type: string
+        optional: true
+        mapping:
+          - dps_val: null
+            value: false
+          - value: true
