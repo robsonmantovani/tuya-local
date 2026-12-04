@@ -3,6 +3,12 @@ products:
   - id: xrqkoapmq1rwjvms
     manufacturer: AGL
     model: Ultra Magic
+# DPs 1, 5, 111, 117, 120, 121, 123, 126, 127 and 128 are reported by this
+# device but have no confirmed meaning yet, so they are not modelled:
+#   1   - cloud "switch_1", does not change when the gate is opened via DP 118
+#   5   - integer 4, same as the number of tags registered in the app
+#   111, 120, 121, 123, 126, 127, 128 - only ever seen as false
+#   117 - string "2"
 entities:
   - entity: cover
     class: gate
@@ -11,6 +17,8 @@ entities:
         type: boolean
         name: control
         optional: true
+        # Not part of the initial status frame: the device only reports it
+        # after the first write, so it cannot be a required DP.
         mapping:
           - dps_val: true
             value: open
@@ -118,6 +126,9 @@ entities:
           min: 0
           max: 100
         unit: s
+        # Some firmware only reports this DP after the value is changed,
+        # so it cannot be a required DP for matching.
+        optional: true
 
   - entity: number
     category: config
