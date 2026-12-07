@@ -3,9 +3,12 @@ products:
   - id: xrqkoapmq1rwjvms
     manufacturer: AGL
     model: Ultra Magic
-# DPs 1, 5, 111, 117, 120, 121, 123, 126, 127 and 128 are reported by this
-# device but have no confirmed meaning yet, so they are not modelled:
+# DPs 1, 3, 5, 111, 117, 120, 121, 123, 126, 127 and 128 are reported by
+# this device but have no confirmed meaning yet, so they are not modelled:
 #   1   - cloud "switch_1", does not change when the gate is opened via DP 118
+#   3   - boolean "action", used to be mapped to the cover's open/closed
+#         state but confirmed unreliable (see comment on the cover entity
+#         below) - left unmapped rather than wired to anything else
 #   5   - integer 4, same as the number of tags registered in the app
 #   111, 120, 121, 123, 126, 127, 128 - only ever seen as false
 #   117 - string "2"
@@ -24,13 +27,22 @@ entities:
             value: open
           - dps_val: false
             value: close
-      - id: 3
+      # DP 3 ("action") used to drive this state but was confirmed
+      # unreliable: after a homeassistant.reload_config_entry (fresh TCP
+      # connection, no HA-side cache involved) it kept reporting "opened"
+      # while the official Tuya app showed the gate closed. DP 124
+      # (modelled below as a "Digital unlock" binary_sensor, device_class
+      # door - that name is almost certainly wrong, it looks like the real
+      # position sensor) tracked the real position correctly across
+      # several open/close cycles, including the exact moment DP 3 was
+      # wrong, so it is used here instead.
+      - id: 124
         type: boolean
         name: action
         mapping:
-          - dps_val: false
-            value: opened
           - dps_val: true
+            value: opened
+          - dps_val: false
             value: closed
   - entity: select
     category: config
